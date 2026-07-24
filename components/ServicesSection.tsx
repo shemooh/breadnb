@@ -1,36 +1,102 @@
-import type { Service } from '@/types/database'
+const services = [
+  {
+    icon: '🛎️',
+    title: 'Guest Services',
+    description:
+      'Delivering exceptional guest experiences from reservation to departure.',
+    features: [
+      '24/7 Guest Communication',
+      'Check-in Coordination',
+      'Review Management',
+    ],
+  },
+  {
+    icon: '📈',
+    title: 'Revenue Management',
+    description:
+      'Optimizing occupancy and pricing across leading booking platforms.',
+    features: [
+      'Dynamic Pricing',
+      'Airbnb',
+      'Booking.com',
+    ],
+  },
+  {
+    icon: '🏢',
+    title: 'Property Operations',
+    description:
+      'Managing housekeeping, maintenance, and daily operations with precision.',
+    features: [
+      'Housekeeping',
+      'Maintenance',
+      'Property Inspections',
+    ],
+  },
+  {
+    icon: '🛋️',
+    title: 'Property Readiness',
+    description:
+      'Preparing every property with premium furnishings and hospitality essentials.',
+    features: [
+      'Furniture',
+      'Premium Linens',
+      'Guest Amenities',
+    ],
+  },
+]
 
-interface Props { services: Service[] }
-
-export default function ServicesSection({ services }: Props) {
+export default function ServicesSection() {
   return (
-    <section id="services" className="py-24 px-6 bg-black text-white">
-      <div className="max-w-7xl mx-auto">
+    <section id="services" className="bg-black py-28 px-6 text-white">
+      <div className="mx-auto max-w-7xl">
 
-        <div className="mb-14 max-w-xl">
-          <p className="text-[12px] font-semibold tracking-[0.1em] uppercase text-white/35 mb-3">What We Offer</p>
-          <h2 className="text-[clamp(32px,4.5vw,50px)] font-semibold tracking-[-0.035em] leading-[1.07] text-white">
-            More than just{' '}
-            <span className="italic font-light" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>
-              products.
+        <div className="mb-16 max-w-2xl">
+          <p className="mb-3 text-[12px] font-semibold uppercase tracking-[0.12em] text-white/35">
+            Our Services
+          </p>
+
+          <h2 className="text-[clamp(34px,4.5vw,54px)] font-semibold tracking-[-0.04em] leading-[1.05]">
+            Hospitality,
+            <br />
+            <span
+              className="font-light italic"
+              style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
+            >
+              expertly managed.
             </span>
           </h2>
+
+          <p className="mt-6 max-w-xl text-[16px] leading-[1.8] text-white/55">
+            From reservations and guest services to operations and property
+            readiness, every detail is managed with professional hospitality
+            standards.
+          </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {services.map(s => (
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {services.map((service) => (
             <div
-              key={s.id}
-              className="group bg-white/[0.05] hover:bg-white/[0.09] border border-white/10 rounded-[18px] p-7 transition-all duration-300 hover:-translate-y-1 cursor-pointer"
+              key={service.title}
+              className="group rounded-[22px] border border-white/10 bg-white/[0.04] p-7 transition-all duration-300 hover:-translate-y-1 hover:bg-white/[0.08]"
             >
-              <div className="text-3xl mb-4">{s.emoji}</div>
-              <h3 className="text-[16px] font-semibold tracking-[-0.02em] text-white mb-2">{s.name}</h3>
-              <p className="text-[13px] text-white/45 leading-[1.6] mb-5">{s.description}</p>
-              <ul className="flex flex-col gap-2">
-                {s.features.map(f => (
-                  <li key={f} className="flex items-center gap-2 text-[12px] text-white/55">
-                    <span className="w-1 h-1 rounded-full bg-white/30 flex-shrink-0" />
-                    {f}
+              <div className="mb-5 text-3xl">{service.icon}</div>
+
+              <h3 className="mb-3 text-[17px] font-semibold tracking-[-0.02em]">
+                {service.title}
+              </h3>
+
+              <p className="mb-6 text-[14px] leading-[1.7] text-white/50">
+                {service.description}
+              </p>
+
+              <ul className="space-y-2">
+                {service.features.map((feature) => (
+                  <li
+                    key={feature}
+                    className="flex items-center gap-3 text-[13px] text-white/60"
+                  >
+                    <span className="h-1 w-1 rounded-full bg-white/35" />
+                    {feature}
                   </li>
                 ))}
               </ul>
